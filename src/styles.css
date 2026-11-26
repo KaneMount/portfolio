@@ -142,10 +142,49 @@ section[id] { scroll-margin-top: 4.5rem; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-.mm-dot { left: -2.5px; top: 0; animation: mm-v 0.5s linear infinite; }
-@keyframes mm-v { from { top: 0; } to { top: calc(100% - 6px); } }
+.mm-layout { display: flex; flex-direction: column; min-width: 0; }
+.mm-server { display: contents; }
+.mm-server-heading { margin-bottom: 12px; }
+.mm-game-state { order: 1; }
+.mm-input-a { order: 2; }
+.mm-player-a { order: 3; }
+.mm-output-a { order: 4; }
+.mm-client-a { order: 5; }
+.mm-input-b { order: 6; }
+.mm-player-b { order: 7; }
+.mm-output-b { order: 8; }
+.mm-client-b { order: 9; }
+.mm-player, .mm-client, .mm-game-state { min-width: 0; overflow-wrap: anywhere; }
+.mm-connector { position: relative; align-self: center; flex: 0 0 auto; width: 0; height: 28px; border-left: 1px dashed var(--muted-foreground); }
+.mm-connector-open { border-color: var(--primary); border-style: solid; }
+.mm-packet { position: absolute; width: 5px; height: 5px; background: var(--primary); left: -3px; top: 0; animation: mm-packet-v 0.5s linear infinite; }
+.mm-cost-fill { transition: width 450ms ease; }
+.mm-map { position: relative; width: 112px; aspect-ratio: 1; border: 1px solid var(--border); background: var(--background); overflow: hidden; }
+.mm-map::before, .mm-map::after { content: ""; position: absolute; background: var(--border); }
+.mm-map::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.mm-map::after { top: 50%; left: 0; right: 0; height: 1px; }
+.mm-unit { position: absolute; width: 5px; height: 5px; background: var(--primary); animation: mm-glide 3s ease-in-out infinite alternate; }
+.mm-unit-0 { left: 20%; top: 25%; }
+.mm-unit-1 { left: 60%; top: 20%; animation-delay: -1s; background: var(--accent); }
+.mm-unit-2 { left: 35%; top: 70%; animation-delay: -2s; }
+.mm-unit-3 { left: 70%; top: 65%; animation-delay: -0.5s; background: var(--accent); }
+@keyframes mm-packet-v { from { top: 0; } to { top: calc(100% - 5px); } }
+@keyframes mm-packet-h { from { left: 0; } to { left: calc(100% - 5px); } }
+@keyframes mm-glide { from { transform: translate(0, 0); } to { transform: translate(12px, -10px); } }
 @media (min-width: 768px) {
-  .mm-dot { top: -2.5px; left: 0; animation-name: mm-h; }
-  @keyframes mm-h { from { left: 0; } to { left: calc(100% - 6px); } }
+  .mm-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) 24px minmax(0, 1.2fr) 32px minmax(0, 1fr); grid-template-rows: auto 1fr 1fr; row-gap: 12px; }
+  .mm-server { display: grid; grid-column: 1 / 4; grid-row: 1 / 4; grid-template-columns: subgrid; grid-template-rows: subgrid; border: 1px solid var(--border); padding: 12px; }
+  .mm-server-heading { grid-column: 1 / 4; grid-row: 1; margin: 0; }
+  .mm-game-state { grid-column: 1; grid-row: 2 / 4; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .mm-input-a { grid-column: 2; grid-row: 2; }
+  .mm-input-b { grid-column: 2; grid-row: 3; }
+  .mm-player-a { grid-column: 3; grid-row: 2; }
+  .mm-player-b { grid-column: 3; grid-row: 3; }
+  .mm-output-a { grid-column: 4; grid-row: 2; }
+  .mm-output-b { grid-column: 4; grid-row: 3; }
+  .mm-client-a { grid-column: 5; grid-row: 2; }
+  .mm-client-b { grid-column: 5; grid-row: 3; }
+  .mm-connector { width: 100%; height: 0; border-left: 0; border-top: 1px dashed var(--muted-foreground); }
+  .mm-connector-open { border-top: 1px solid var(--primary); }
+  .mm-packet { left: 0; top: -3px; animation-name: mm-packet-h; }
 }
-@media (prefers-reduced-motion: reduce) { .mm-dot { animation: none; } }

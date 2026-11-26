@@ -14,3 +14,8 @@
 # Trailer and video posters
 - [x] Add optional local posters, prepend the trailer and save the unchanged Slum Ball image.
 - [x] Regenerate docs/ and verify media on desktop and phone.
+
+# Minimap deep dive correction
+- [x] Correct the supplied decision and evidence text, preserving other deep dive fields.
+- [x] Rebuild the interactive diagram and verify its loop, manual controls and reduced-motion behavior.
+- [x] Regenerate docs/ and verify desktop and 400px layouts.

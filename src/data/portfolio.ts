@@ -114,18 +114,17 @@ export const projects: Project[] = [
           problem:
             "The VR MOBA mode needed a minimap showing every allied structure, hero, minion and jungle camp, enemies only while an allied unit could see them, alerts when an allied structure took heavy damage, and where allied units died. That is a lot of constantly changing state to keep in sync on every connected client without taking bandwidth away from gameplay.",
           decision: [
-            "Built on state already replicated to every client: the GameState tracked structures, minions and jungle camps, and the PlayerStates already carried hero data for players and AI.",
-            "Stored the minimap data in an FFastArraySerializer array of compact structs, so only changed entries go over the network.",
-            "Updated on a timer about twice per second instead of every tick; clients interpolate positions in between.",
-            "Quantized to what the map needs: a 2D position at map accuracy, not full transforms.",
-            "Skipped unchanged data: structures are sent once, units only after moving far enough.",
-            "Included enemies only while their visibility flag says an allied unit can see them.",
-            "Sent the data only to players with the minimap open, tracked as a replicated flag.",
+            "Kept the minimap data on each player's PlayerState: two FFastArraySerializer arrays, one for structures (type, team, location, health, under-attack flag) and one for minions (ID, team, X and Y), replicated only to the owning player (COND_OwnerOnly). Hero data was already replicated through the PlayerStates.",
+            "On the server, the GameState ran a timer about twice per second that collected the latest structure and minion data and updated the arrays of players with the minimap open, with only what that player's team could see.",
+            "FFastArraySerializer sends only entries that changed; clients interpolate minion positions between updates.",
+            "Quantized to what the map needs: X and Y at map accuracy, not full transforms.",
+            "Skipped unchanged data: structure locations are sent once, after that only health and the under-attack flag; minions only after moving far enough.",
+            "Players with the minimap closed get no minimap updates at all. Whether the map is open is an owner-only flag on the PlayerState.",
           ],
           tradeoff:
             "I also measured filtering out data each player could already see. The bandwidth it saved didn't justify the extra server CPU, which was limited too, so I left it out and spent the time on bigger wins.",
           evidence:
-            "Network profiling showed minimap replication among the cheapest items in the bandwidth budget, far below movement. I tuned the update rate in playtests until players didn't notice the gaps. It ran in the online Alpha Cup tournament, with players connecting from home, and in the build played at the 2020 tournament with Steve Aoki, xQc and Sodapoppin.",
+            "Network profiling showed minimap replication among the cheapest items in the bandwidth budget, far below movement. I tuned the update rate in playtests until players didn't notice the gaps. It ran in the online Alpha Cup tournament, with players connecting from home.",
           diagram: "minimap-replication",
           link: {
             label: "An early version in the Alpha Cup final broadcast (icons still snap between updates; smoothing came later)",
@@ -222,6 +221,34 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const minimapDiagramContent = {
+  cost: "MINIMAP COST",
+  bandwidth: "Net bandwidth",
+  work: "Server work",
+  costNote: "illustrative, not measured",
+  server: "SERVER",
+  gameState: "GameState",
+  timer: "Timer, ~2× per second: collects structure and minion data, checks what each team can see",
+  playerStates: ["PlayerState · Player A", "PlayerState · Player B"],
+  clients: ["CLIENT A", "CLIENT B"],
+  structures: "Structures array",
+  minions: "Minions array",
+  ownerOnly: "FFastArraySerializer · owner only",
+  heroes: "Hero information",
+  replicated: "already replicated",
+  copy: "PlayerState (replicated copy)",
+  notUpdated: "not updated",
+  open: "minimap open",
+  closed: "minimap closed",
+  toggles: ["Client A minimap", "Client B minimap"],
+  stateClients: ["Client A", "Client B"],
+  on: "on",
+  off: "off",
+  pause: "Pause",
+  play: "Play",
+  caption: "Minimap replication: on the server, the GameState updates the minimap arrays on the PlayerStates of players with the map open, about twice per second, with only what their team can see. GameState and PlayerStates exist on the server and on every client.",
+} as const;
 
 // For use in the next step (not rendered yet).
 export const expertise = [
