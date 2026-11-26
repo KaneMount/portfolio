@@ -141,3 +141,11 @@ section[id] { scroll-margin-top: 4.5rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+.mm-dot { left: -2.5px; top: 0; animation: mm-v 0.5s linear infinite; }
+@keyframes mm-v { from { top: 0; } to { top: calc(100% - 6px); } }
+@media (min-width: 768px) {
+  .mm-dot { top: -2.5px; left: 0; animation-name: mm-h; }
+  @keyframes mm-h { from { left: 0; } to { left: calc(100% - 6px); } }
+}
+@media (prefers-reduced-motion: reduce) { .mm-dot { animation: none; } }

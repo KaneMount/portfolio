@@ -36,6 +36,17 @@ export type ProjectMedia =
   | { type: "image" | "video"; src: string; alt: string }
   | { type: "youtube"; src: string; alt: string; poster?: string };
 
+export type DeepDive = {
+  label: string; // small mono line above the title
+  title: string;
+  problem: string;
+  decision: string[];
+  tradeoff: string;
+  evidence: string;
+  diagram?: "minimap-replication";
+  link?: { label: string; url: string };
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -44,13 +55,14 @@ export type Project = {
   status?: string;
   role?: string;
   period?: string;
+  periodDetail?: string[]; // shown under the PERIOD row
   context?: string;
   summary: string;
   contributions: string[];
   tags: string[];
   link: { label: string; url: string };
   media: ProjectMedia[]; // empty array = render the labeled placeholder
-  caseStudy?: { title: string; points: string[] }[];
+  caseStudy?: { title: string; points?: string[]; deepDive?: DeepDive }[];
 };
 
 export const projects: Project[] = [
@@ -61,7 +73,8 @@ export const projects: Project[] = [
     size: "featured",
     status: "Unreleased · Closed playtesting",
     role: "Tech Lead / Senior Unreal Engine Developer",
-    period: "Apr 2024 – Dec 2025",
+    period: "2019 – Dec 2025",
+    periodDetail: ["2019 – Mar 2024 · at U24 Solutions", "Apr 2024 – Dec 2025 · via Dynamic Render Interactive"],
     summary:
       "PC/VR cross-play multiplayer MOBA that reached closed playtesting on Steam. As Tech Lead I worked on dedicated-server gameplay, the migration of the online backend from GameSparks to AWS, and a browser-based interactive spectator system built on Unreal Engine Pixel Streaming.",
     contributions: [
@@ -95,9 +108,30 @@ export const projects: Project[] = [
     caseStudy: [
       {
         title: "Multiplayer",
-        points: [
-          "Built and maintained multiplayer gameplay systems for a PC/VR cross-play title using dedicated servers, replication, authority and RPC patterns.",
-        ],
+        deepDive: {
+          label: "2019 · U24 Solutions · VR MOBA phase",
+          title: "A minimap that costs almost nothing to replicate",
+          problem:
+            "The VR MOBA mode needed a minimap showing every allied structure, hero, minion and jungle camp, enemies only while an allied unit could see them, alerts when an allied structure took heavy damage, and where allied units died. That is a lot of constantly changing state to keep in sync on every connected client without taking bandwidth away from gameplay.",
+          decision: [
+            "Built on state already replicated to every client: the GameState tracked structures, minions and jungle camps, and the PlayerStates already carried hero data for players and AI.",
+            "Stored the minimap data in an FFastArraySerializer array of compact structs, so only changed entries go over the network.",
+            "Updated on a timer about twice per second instead of every tick; clients interpolate positions in between.",
+            "Quantized to what the map needs: a 2D position at map accuracy, not full transforms.",
+            "Skipped unchanged data: structures are sent once, units only after moving far enough.",
+            "Included enemies only while their visibility flag says an allied unit can see them.",
+            "Sent the data only to players with the minimap open, tracked as a replicated flag.",
+          ],
+          tradeoff:
+            "I also measured filtering out data each player could already see. The bandwidth it saved didn't justify the extra server CPU, which was limited too, so I left it out and spent the time on bigger wins.",
+          evidence:
+            "Network profiling showed minimap replication among the cheapest items in the bandwidth budget, far below movement. I tuned the update rate in playtests until players didn't notice the gaps. It ran in the online Alpha Cup tournament, with players connecting from home, and in the build played at the 2020 tournament with Steve Aoki, xQc and Sodapoppin.",
+          diagram: "minimap-replication",
+          link: {
+            label: "An early version in the Alpha Cup final broadcast (icons still snap between updates; smoothing came later)",
+            url: "https://www.youtube.com/watch?v=9ZLcjLVsaQM&t=2399s",
+          },
+        },
       },
       {
         title: "Cloud & Backend",

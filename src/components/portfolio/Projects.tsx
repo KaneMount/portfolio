@@ -54,7 +54,7 @@ function ProjectCard({ p, index, flip }: { p: Project; index: number; flip: bool
                 <div className="flex gap-4 py-1.5"><dt className="w-16 shrink-0 text-muted-foreground">ROLE</dt><dd className="text-body">{p.role}</dd></div>
               )}
               {p.period && (
-                <div className="flex gap-4 py-1.5"><dt className="w-16 shrink-0 text-muted-foreground">PERIOD</dt><dd className="text-accent">{p.period}</dd></div>
+                <div className="flex gap-4 py-1.5"><dt className="w-16 shrink-0 text-muted-foreground">PERIOD</dt><dd><span className="text-accent">{p.period}</span>{p.periodDetail?.map((d) => <span key={d} className="mt-0.5 block text-[11px] text-muted-foreground">{d}</span>)}</dd></div>
               )}
               {p.context && (
                 <div className="flex gap-4 py-1.5"><dt className="w-16 shrink-0 text-muted-foreground">CONTEXT</dt><dd className="text-body">{p.context}</dd></div>

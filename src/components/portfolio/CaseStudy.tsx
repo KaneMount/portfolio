@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import type { Project } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { BulletList, MiniLabel } from "./ui";
+import { DeepDiveCard } from "./DeepDive";
 
 export function CaseStudy({ id, sections }: { id: string; sections: NonNullable<Project["caseStudy"]> }) {
   const [active, setActive] = useState(0);
@@ -44,7 +45,7 @@ export function CaseStudy({ id, sections }: { id: string; sections: NonNullable<
         </div>
         {sections.map((s, i) => (
           <div key={s.title} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={i !== active} className="pt-5">
-            <BulletList items={s.points} />
+            {s.deepDive ? <DeepDiveCard d={s.deepDive} /> : <BulletList items={s.points ?? []} />}
           </div>
         ))}
       </div>
@@ -52,7 +53,7 @@ export function CaseStudy({ id, sections }: { id: string; sections: NonNullable<
         {sections.map((s) => (
           <div key={s.title}>
             <MiniLabel className="mb-3 text-primary">{s.title}</MiniLabel>
-            <BulletList items={s.points} />
+            {s.deepDive ? <DeepDiveCard d={s.deepDive} /> : <BulletList items={s.points ?? []} />}
           </div>
         ))}
       </div>
