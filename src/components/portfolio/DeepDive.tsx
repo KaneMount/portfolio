@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { DeepDive } from "@/data/portfolio";
 import { BulletList } from "./ui";
 import { MinimapReplicationDiagram } from "./MinimapReplicationDiagram";
+import { BackendMigrationDiagram } from "./BackendMigrationDiagram";
 
 function Part({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -24,6 +25,7 @@ export function DeepDiveCard({ d }: { d: DeepDive }) {
         <Part label="Evidence"><p>{d.evidence}</p></Part>
       </div>
       {d.diagram === "minimap-replication" && <div className="mt-8"><MinimapReplicationDiagram /></div>}
+      {d.diagram === "backend-migration" && <div className="mt-8"><BackendMigrationDiagram /></div>}
       {d.link && (
         <a href={d.link.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-start gap-1.5 text-sm text-primary underline-offset-4 transition-colors hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <span>{d.link.label}</span><ArrowUpRight size={14} aria-hidden className="mt-1 shrink-0" />

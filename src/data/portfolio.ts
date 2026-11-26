@@ -43,7 +43,7 @@ export type DeepDive = {
   decision: string[];
   tradeoff: string;
   evidence: string;
-  diagram?: "minimap-replication";
+  diagram?: "minimap-replication" | "backend-migration";
   link?: { label: string; url: string };
 };
 
@@ -134,10 +134,26 @@ export const projects: Project[] = [
       },
       {
         title: "Cloud & Backend",
-        points: [
-          "Migrated online/backend functionality from GameSparks to AWS using Cognito, API Gateway REST/WebSocket, DynamoDB, Lambda, GameLift and EC2.",
-          "Built the supporting AWS automation using Lambda, EC2 and Python/Bash, covering instance launch and configuration, session lifecycle and cleanup, GameLift connection, and reporting gameplay-event results and match statistics back to web/backend services.",
-        ],
+        deepDive: {
+          label: "2022 · U24 Solutions",
+          title: "Rebuilding the online backend on AWS before GameSparks shut down",
+          problem:
+            "GameSparks ran login, matchmaking (together with AWS GameLift), player profiles, leaderboards and in-game currency. It was shutting down at the end of September 2022, and its AWS-hosted successor never got past a US-only preview. The backend had to be rebuilt before the shutdown, and nobody on the team had AWS experience.",
+          decision: [
+            "Rebuilt the backend directly on AWS, where the game servers already ran on GameLift, instead of moving to another ready-made service. Those cost more for what we needed and would have limited us to their feature set again, as GameSparks did.",
+            "Login: Cognito user pools, with login calls through API Gateway. For the Steam playtest I built a custom auth flow with Cognito Lambda triggers that verified the player through Steam: the first launch created an account tied to the Steam account, with no username or password, and later launches signed in automatically. In-house testers used a separate user pool with the default email and password sign-in.",
+            "Profiles, leaderboards and in-game currency: DynamoDB tables, read and written through API Gateway (REST) and Lambda.",
+            "Lobbies over API Gateway WebSocket, so lobby changes arrive as events instead of the game polling the API.",
+            "Matches started on GameLift servers in the US, EU or Asia, picked by the players' average ping. The player base was too small for ranked matchmaking.",
+            "Learned AWS from scratch and built it alongside my tech lead role. It took a few months to get everything working as before or better.",
+            "Recreated playtester accounts instead of migrating them, since the game wasn't released.",
+          ],
+          tradeoff:
+            "Full control meant building and maintaining everything ourselves. Today I'd define every service in CloudFormation from day one and keep the Lambda code refactored and documented as I go. We left that for later, more urgent work always came first, and anyone taking over the backend would have faced a long learning curve.",
+          evidence:
+            "The game worked exactly as before: hosting and joining lobbies, starting matches and playing on GameLift-hosted servers. Running costs stayed the same or went down compared with GameSparks, and the backend and game servers now ran in one cloud.",
+          diagram: "backend-migration",
+        },
       },
       {
         title: "Interactive Spectator",
@@ -250,6 +266,20 @@ export const minimapDiagramContent = {
   pause: "Pause",
   play: "Play",
   caption: "Minimap replication: on the server, the GameState updates the minimap arrays on the PlayerStates of players with the map open, about twice per second, with only what their team can see. GameState and PlayerStates exist on the server and on every client.",
+} as const;
+
+export const backendDiagramContent = {
+  before: "Before · GameSparks",
+  after: "After · AWS",
+  rows: [
+    { label: "LOGIN", before: ["GameSparks"], after: ["API Gateway", "Cognito"], subRows: ["Steam playtest pool · custom auth triggers (Lambda)", "In-house pool · email + password"], changed: true },
+    { label: "LOBBIES", before: ["GameSparks"], after: ["API Gateway · WebSocket", "Lambda"], note: "events, no polling", changed: true },
+    { label: "PROFILES · LEADERBOARDS · CURRENCY", before: ["GameSparks"], after: ["API Gateway · REST", "Lambda", "DynamoDB"], changed: true },
+    { label: "GAME SERVERS", before: ["AWS GameLift"], after: ["AWS GameLift · US · EU · Asia"], note: "region picked by average ping", changed: false },
+  ],
+  summaryBefore: "Two providers: GameSparks for online services, AWS for game servers.",
+  summaryAfter: "One cloud: online services and game servers both on AWS.",
+  caption: "Backend migration: features moved from GameSparks to API Gateway, Lambda, Cognito and DynamoDB, next to the GameLift game servers that were already on AWS.",
 } as const;
 
 // For use in the next step (not rendered yet).
