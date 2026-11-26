@@ -8,6 +8,41 @@ function mapState() {
   return ["Client A minimap", "Client B minimap"].map((name) => screen.getByRole("button", { name }).getAttribute("aria-pressed"));
 }
 
+function costWidths(container: HTMLElement) {
+  return Array.from(container.querySelectorAll<HTMLElement>(".mm-cost-fill")).map((el) => el.style.width);
+}
+
+describe("Minimap diagram always-on cost rules", () => {
+  it("keeps the timer and hero replication visible and the cost bars above zero in every state", () => {
+    vi.useFakeTimers();
+    const { container } = render(<MinimapReplicationDiagram />);
+
+    const timer = screen.getByText("Timer · ~2× per second").closest(".mm-timer");
+    expect(timer).not.toBeNull();
+    expect(timer?.className).toContain("border-primary");
+    expect(screen.getByText("always running")).toBeInTheDocument();
+    const heroRows = screen.getAllByText("always replicated").map((row) => row.closest(".mm-hero"));
+    expect(heroRows).toHaveLength(2);
+    for (const row of heroRows) expect(row?.className).toContain("border-primary");
+    expect(screen.queryByText("already replicated")).toBeNull();
+    expect(costWidths(container)).toEqual(["10%", "10%"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Client A minimap" }));
+    expect(costWidths(container)).toEqual(["40%", "40%"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Client B minimap" }));
+    expect(costWidths(container)).toEqual(["70%", "70%"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Client A minimap" }));
+    fireEvent.click(screen.getByRole("button", { name: "Client B minimap" }));
+    expect(mapState()).toEqual(["false", "false"]);
+    expect(costWidths(container)).toEqual(["10%", "10%"]);
+    expect(screen.getByText("always running")).toBeInTheDocument();
+    expect(screen.getAllByText("always replicated")).toHaveLength(2);
+    expect(screen.getByText("illustrative, not measured")).toBeInTheDocument();
+  });
+});
+
 describe("Minimap diagram interaction rules", () => {
   it("loops through the five specified states every three seconds", () => {
     vi.useFakeTimers();

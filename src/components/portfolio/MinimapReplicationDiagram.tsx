@@ -29,8 +29,8 @@ function PlayerState({ player, open }: { player: 0 | 1; open: boolean }) {
             <p className={cn("mt-1 text-[10px] leading-snug", open && "invisible")} aria-hidden={open}>{copy.notUpdated}</p>
           </div>
         ))}
-        <div className="px-2 py-1 text-body">
-          <p className="font-mono text-[11px] text-foreground">{copy.heroes}</p>
+        <div className="mm-hero border border-primary px-2 py-2 text-primary">
+          <p className="font-mono text-[11px]">{copy.heroes}</p>
           <p className="mt-1 text-[11px]">{copy.replicated}</p>
         </div>
       </div>
@@ -99,6 +99,7 @@ export function MinimapReplicationDiagram() {
     setPlaying((previous) => !previous);
   };
   const openCount = Number(maps[0]) + Number(maps[1]);
+  const costPercent = openCount === 0 ? 10 : openCount === 1 ? 40 : 70;
   const stateLabel = `${copy.stateClients[0]} ${maps[0] ? copy.open : copy.closed}, ${copy.stateClients[1]} ${maps[1] ? copy.open : copy.closed}`;
 
   return (
@@ -109,7 +110,7 @@ export function MinimapReplicationDiagram() {
           <div key={label} className="mb-3">
             <p className="mb-1.5 text-xs text-body">{label}</p>
             <div aria-hidden="true" className="h-1.5 bg-border">
-              <div className={cn("mm-cost-fill h-full bg-primary", openCount === 0 ? "w-0" : openCount === 1 ? "w-1/3" : "w-2/3")} />
+              <div className="mm-cost-fill h-full bg-primary" style={{ width: `${costPercent}%` }} />
             </div>
           </div>
         ))}
@@ -121,7 +122,11 @@ export function MinimapReplicationDiagram() {
           <p className={cn(heading, "mm-server-heading")}>{copy.server}</p>
           <div className="mm-game-state border border-border bg-background p-3">
             <p className="font-mono text-xs text-foreground">{copy.gameState}</p>
-            <p className="mt-2 text-xs leading-relaxed text-body">{copy.timer}</p>
+            <div className="mm-timer mt-2 border border-primary p-2 text-primary">
+              <p className="font-mono text-[11px]">{copy.timerTitle}</p>
+              <p className="mt-1 text-[11px] leading-snug">{copy.timerLine}</p>
+              <p className="mt-1 text-[10px] leading-snug">{copy.timerNote}</p>
+            </div>
           </div>
           <Connector open={maps[0]} className="mm-input-a" />
           <PlayerState player={0} open={maps[0]} />
