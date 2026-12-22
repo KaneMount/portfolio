@@ -177,6 +177,37 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "gscan-metro",
+    title: "GScan Metro",
+    category: "Unreal Engine Cinematic",
+    size: "large",
+    role: "Unreal Engine cinematics",
+    period: "Nov 2026",
+    context: "Client project at Dynamic Render Interactive",
+    summary:
+      "A short film made in Unreal Engine 5 for GScan. The camera moves from a street-level cutaway into a metro carriage, then pulls back to a view of the whole city. Delivered in 4K at 60 fps.",
+    contributions: [
+      "Generated the city with Unreal's PCG tools and Epic's City Sample buildings",
+      "Built the underground cutaway set and modelled the detectors to real dimensions in Blender",
+      "Made the Niagara particle effects, wireframe overlay materials and spline-based metro lines that draw on over the city",
+      "Animated the cameras, trains and opening carriage in Sequencer",
+      "Rendered with Movie Render Queue and edited in DaVinci Resolve",
+    ],
+    tags: ["UE5", "Cinematics", "PCG", "Niagara", "Sequencer", "Movie Render Queue", "Blender", "DaVinci Resolve"],
+    link: {
+      label: "View case study",
+      url: "https://www.dynamicrenderinteractive.com/work/gscan-metro",
+    },
+    media: [
+      { type: "image", src: "media/gscan-metro/gscan-metro-city.jpg", alt: "Aerial view of a city with coloured metro lines drawn across it, rendered in Unreal Engine" },
+      { type: "video", src: "media/gscan-metro/gscan-metro-pullout.mp4", alt: "Camera pulling back from a street to a view of the whole city" },
+      { type: "video", src: "media/gscan-metro/gscan-metro-timelapse.mp4", alt: "Metro trains passing through an underground cutaway below a city street" },
+      { type: "video", src: "media/gscan-metro/gscan-metro-carriage.mp4", alt: "Close-up of detector units inside an opened metro carriage" },
+      { type: "image", src: "media/gscan-metro/gscan-metro-detectors.jpg", alt: "Row of white detector units inside an opened metro carriage" },
+      { type: "image", src: "media/gscan-metro/gscan-metro-underground.jpg", alt: "Cutaway of a city street with buried pipes and a metro tunnel below" },
+    ],
+  },
+  {
     id: "god-machine",
     title: "God Machine",
     category: "Game Jam · Epic AI MegaJam 2026",
