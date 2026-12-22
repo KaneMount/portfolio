@@ -185,7 +185,7 @@ export const projects: Project[] = [
     period: "Dec 2026",
     context: "Client project at Dynamic Render Interactive",
     summary:
-      "A short film made in Unreal Engine 5 for GScan. The camera moves from a street-level cutaway into a metro carriage, then pulls back to a view of the whole city. The first version was made in four days, and the final film was delivered in 4K at 60 fps.",
+      "A 46-second film for investor presentations, made in Unreal Engine 5. It follows a metro train carrying GScan's detectors under the street, then pulls back to show the whole city and its metro lines. The first version was made in four days, and the final film was delivered in 4K at 60 fps.",
     contributions: [
       "Generated the city with Unreal's PCG tools and Epic's City Sample buildings",
       "Modelled the ground cutaway in Blender and built the underground set around it",
@@ -195,8 +195,8 @@ export const projects: Project[] = [
     ],
     tags: ["UE5", "Cinematics", "PCG", "Niagara", "Sequencer", "Movie Render Queue", "Blender", "DaVinci Resolve"],
     link: {
-      label: "View company work",
-      url: "https://www.dynamicrenderinteractive.com/work",
+      label: "View case study",
+      url: "https://www.dynamicrenderinteractive.com/work/gscan-metro-render",
     },
     media: [
       { type: "image", src: "media/gscan-metro/gscan-metro-city.jpg", alt: "Aerial view of a city with coloured metro lines drawn across it, rendered in Unreal Engine" },
@@ -250,7 +250,7 @@ export const projects: Project[] = [
   },
   {
     id: "gscan",
-    title: "GScan: Investor Renders",
+    title: "GScan: Scanner Renders",
     category: "Unreal Engine Cinematic",
     size: "standard",
     role: "Cinematic production",
