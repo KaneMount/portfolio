@@ -25,7 +25,7 @@ describe("Committed GitHub Pages site", () => {
       if (url.startsWith("https://fonts.googleapis.com/")) continue;
       if (url.startsWith("https://i.ytimg.com/vi/")) continue;
       expect(url.startsWith("/portfolio/")).toBe(true);
-      expect(existsSync(resolve("docs", url.slice("/portfolio/".length)))).toBe(true);
+      expect(existsSync(resolve("docs", url.slice("/portfolio/".length).split("#")[0] ?? ""))).toBe(true);
     }
   });
 
