@@ -44,7 +44,7 @@ export function YouTubeEmbed({ id, title, poster }: { id: string; title: string;
 function MediaItem({ m }: { m: ProjectMedia }) {
   if (m.type === "youtube") return <YouTubeEmbed id={m.src} title={m.alt} poster={m.poster} />;
   if (m.type === "video")
-    return <video className="absolute inset-0 h-full w-full object-cover" src={assetUrl(m.src)} controls preload="none" aria-label={m.alt} />;
+    return <video className="absolute inset-0 h-full w-full object-cover" src={`${assetUrl(m.src)}#t=0.1`} controls preload="metadata" aria-label={m.alt} />;
   return <img className="absolute inset-0 h-full w-full object-cover" src={assetUrl(m.src)} alt={m.alt} loading="lazy" />;
 }
 
@@ -82,7 +82,10 @@ export function MediaFrame({ media, title, ratio, featured }: { media: ProjectMe
               ) : m.type === "youtube" ? (
                 <YouTubeThumbnail id={m.src} title="" poster={m.poster} className="h-full w-full object-cover" />
               ) : (
-                <span className="font-mono text-[10px] text-muted-foreground">VIDEO</span>
+                <>
+                  <video src={`${assetUrl(m.src)}#t=0.1`} preload="metadata" muted playsInline tabIndex={-1} aria-hidden className="pointer-events-none h-full w-full object-cover" />
+                  <span className="absolute inset-0 flex items-center justify-center text-primary"><Play size={14} aria-hidden /></span>
+                </>
               )}
             </button>
           ))}

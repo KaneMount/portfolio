@@ -182,7 +182,7 @@ export const projects: Project[] = [
     category: "Unreal Engine Cinematic",
     size: "large",
     role: "Unreal Engine cinematics",
-    period: "Nov 2026",
+    period: "Dec 2026",
     context: "Client project at Dynamic Render Interactive",
     summary:
       "A short film made in Unreal Engine 5 for GScan. The camera moves from a street-level cutaway into a metro carriage, then pulls back to a view of the whole city. Delivered in 4K at 60 fps.",
