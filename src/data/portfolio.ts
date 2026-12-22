@@ -188,7 +188,7 @@ export const projects: Project[] = [
       "A 46-second film for investor presentations, made in Unreal Engine 5. It follows a metro train carrying GScan's detectors under the street, then pulls back to show the whole city and its metro lines. The first version was made in four days, and the final film was delivered in 4K at 60 fps.",
     contributions: [
       "Generated the city with Unreal's PCG tools and Epic's City Sample buildings",
-      "Modelled the ground cutaway in Blender and built the underground set around it",
+      "Modelled the ground cutaway in Blender and built the underground set around it, with ready-made train and tunnel assets",
       "Made the Niagara particle effects, wireframe overlay materials and spline-based metro lines that draw on over the city",
       "Animated the cameras, trains and opening carriage in Sequencer",
       "Rendered with Movie Render Queue and edited in DaVinci Resolve",
@@ -257,7 +257,7 @@ export const projects: Project[] = [
     period: "2022",
     context: "Client project for GScan",
     summary:
-      "Promotional renders and footage for GScan, a company developing muon tomography for non-destructive inspection of infrastructure. Made for investor presentations to visualise the technology and its workflow, produced with an Unreal Engine cinematic pipeline.",
+      "Early concept renders and footage of GScan's scanner, made for investor presentations before the product was ready. They show it in a container port and on a desert highway. GScan's real scanner has since been built and looks a little different.",
     contributions: ["Scene setup and lighting", "Cameras and sequencing", "Rendered output"],
     tags: ["Product visualization", "Scene setup", "Lighting", "Cameras", "Sequencer", "Rendered output"],
     link: {
