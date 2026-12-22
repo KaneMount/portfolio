@@ -178,25 +178,25 @@ export const projects: Project[] = [
   },
   {
     id: "gscan-metro",
-    title: "GScan Metro",
+    title: "GScan: Metro Render",
     category: "Unreal Engine Cinematic",
     size: "large",
     role: "Unreal Engine cinematics",
     period: "Dec 2026",
     context: "Client project at Dynamic Render Interactive",
     summary:
-      "A short film made in Unreal Engine 5 for GScan. The camera moves from a street-level cutaway into a metro carriage, then pulls back to a view of the whole city. Delivered in 4K at 60 fps.",
+      "A short film made in Unreal Engine 5 for GScan. The camera moves from a street-level cutaway into a metro carriage, then pulls back to a view of the whole city. The first version was made in four days, and the final film was delivered in 4K at 60 fps.",
     contributions: [
       "Generated the city with Unreal's PCG tools and Epic's City Sample buildings",
-      "Built the underground cutaway set and modelled the detectors to real dimensions in Blender",
+      "Modelled the ground cutaway in Blender and built the underground set around it",
       "Made the Niagara particle effects, wireframe overlay materials and spline-based metro lines that draw on over the city",
       "Animated the cameras, trains and opening carriage in Sequencer",
       "Rendered with Movie Render Queue and edited in DaVinci Resolve",
     ],
     tags: ["UE5", "Cinematics", "PCG", "Niagara", "Sequencer", "Movie Render Queue", "Blender", "DaVinci Resolve"],
     link: {
-      label: "View case study",
-      url: "https://www.dynamicrenderinteractive.com/work/gscan-metro",
+      label: "View company work",
+      url: "https://www.dynamicrenderinteractive.com/work",
     },
     media: [
       { type: "image", src: "media/gscan-metro/gscan-metro-city.jpg", alt: "Aerial view of a city with coloured metro lines drawn across it, rendered in Unreal Engine" },
@@ -250,11 +250,12 @@ export const projects: Project[] = [
   },
   {
     id: "gscan",
-    title: "GScan",
+    title: "GScan: Investor Renders",
     category: "Unreal Engine Cinematic",
     size: "standard",
     role: "Cinematic production",
-    context: "Client project at Dynamic Render Interactive",
+    period: "2022",
+    context: "Client project for GScan",
     summary:
       "Promotional renders and footage for GScan, a company developing muon tomography for non-destructive inspection of infrastructure. Made for investor presentations to visualise the technology and its workflow, produced with an Unreal Engine cinematic pipeline.",
     contributions: ["Scene setup and lighting", "Cameras and sequencing", "Rendered output"],

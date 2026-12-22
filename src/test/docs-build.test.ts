@@ -13,7 +13,7 @@ describe("Committed GitHub Pages site", () => {
     const html = new DOMParser().parseFromString(readFileSync("docs/index.html", "utf8"), "text/html");
     expect(html.querySelector("h1")?.textContent).toBe("Margus Mägi");
     const titles = Array.from(html.querySelectorAll('[id$="-title"]')).map((element) => element.textContent);
-    expect(titles).toEqual(["Cradle of Sins", "GScan Metro", "God Machine", "Slum Ball", "GScan"]);
+    expect(titles).toEqual(["Cradle of Sins", "GScan: Metro Render", "God Machine", "Slum Ball", "GScan: Investor Renders"]);
   });
 
   it("prefixes every local HTML asset URL with /portfolio/ and includes its file", () => {
