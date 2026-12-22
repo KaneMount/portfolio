@@ -10,7 +10,6 @@ describe("Project media rules", () => {
   it("keeps the trailer first, existing media ordered, and Slum Ball image set", () => {
     expect(projects.map((p) => p.media.map((m) => m.src))).toEqual([
       ["E5levOlcmms", "gsfzphAT3tg", "758txZn6fWg", "media/cradle-of-sins/bongo-tower.jpg", "media/cradle-of-sins/serpents-rest.jpg"],
-      ["media/gscan-metro/gscan-metro-city.jpg", "media/gscan-metro/gscan-metro-pullout.mp4", "media/gscan-metro/gscan-metro-timelapse.mp4", "media/gscan-metro/gscan-metro-carriage.mp4", "media/gscan-metro/gscan-metro-detectors.jpg", "media/gscan-metro/gscan-metro-underground.jpg"],
       ["MPeXPTN0FZI", "media/god-machine/god-machine.jpg"],
       ["media/slum-ball/slum-ball.jpg"],
       ["media/gscan/gscan-docks.jpg"],
