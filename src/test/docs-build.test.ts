@@ -9,11 +9,11 @@ describe("Committed GitHub Pages site", () => {
     expect(statSync("docs/.nojekyll").size).toBe(0);
   });
 
-  it("prerenders the name and all four project titles as real HTML", () => {
+  it("prerenders the name and all five project titles as real HTML", () => {
     const html = new DOMParser().parseFromString(readFileSync("docs/index.html", "utf8"), "text/html");
     expect(html.querySelector("h1")?.textContent).toBe("Margus Mägi");
     const titles = Array.from(html.querySelectorAll('[id$="-title"]')).map((element) => element.textContent);
-    expect(titles).toEqual(["Cradle of Sins", "God Machine", "Slum Ball", "GScan: Scanner Renders"]);
+    expect(titles).toEqual(["Cradle of Sins", "GScan: Metro Render", "God Machine", "Slum Ball", "GScan: Scanner Renders"]);
   });
 
   it("prefixes every local HTML asset URL with /portfolio/ and includes its file", () => {

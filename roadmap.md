@@ -19,3 +19,7 @@
 - [x] Correct the supplied decision and evidence text, preserving other deep dive fields.
 - [x] Rebuild the interactive diagram and verify its loop, manual controls and reduced-motion behavior.
 - [x] Regenerate docs/ and verify desktop and 400px layouts.
+
+# GScan Metro restoration
+- [x] Restore the supplied project second and copy all six original files unchanged.
+- [x] Rebuild docs/, run tests, and verify the restored card and media.
